@@ -1,0 +1,15 @@
+const assert=require('node:assert/strict'),fs=require('fs'),O=require('./core');
+const data=O.seed().map(O.clean),checked=O.validate(data),m=O.summary(checked);
+assert.equal(data.length,175);assert.equal(m.valid,168);
+assert.equal(checked.filter(x=>x.errors.includes('Duplicate order ID')).length,2);
+assert.equal(O.parseCSV(O.csv(data)).length,data.length);
+assert.equal(O.clean({...data[0],channel:'online'}).channel,'Online');
+assert.equal(O.validate([{...data[0],order_date:'2026-02-30'}])[0].ready,false);
+assert.equal(O.validate([{...data[0],quantity:'0'}])[0].ready,false);
+assert.equal(O.validate([{...data[0],discount_pct:'101'}])[0].ready,false);
+assert.throws(()=>O.parseCSV('a,b\n1,2'),/header/);
+let simple=O.clean({order_id:'A',order_date:'2026-01-01',customer_id:'C',segment:'Consumer',channel:'Online',category:'Home',quantity:2,unit_price:100,unit_cost:40,discount_pct:10,status:'Completed'});
+let b={...simple,order_id:'B',order_date:'2026-02-01'},c={...simple,order_id:'C',customer_id:'D',status:'Returned'};
+let s=O.summary(O.validate([simple,b,c]));assert.equal(s.revenue,360);assert.equal(s.profit,200);assert.equal(s.complete,2);assert.equal(s.returned,1);assert.deepEqual(O.cohort(O.validate([simple,b,c]))[0].rates,[100,100]);
+assert.equal(O.group(checked,'category').reduce((a,b)=>a+b.revenue,0),m.revenue);assert.equal(O.monthRows(checked).reduce((a,b)=>a+b.revenue,0),m.revenue);
+fs.writeFileSync('demo-clean.csv',O.csv(checked.filter(x=>x.ready).map(x=>x.r)));fs.writeFileSync('demo-intake.csv',O.csv(data));console.log(JSON.stringify(m));
