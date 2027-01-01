@@ -1,6 +1,6 @@
 # OrderLens · Retail Analytics Lab
 
-An independent, AI-assisted junior data analytics portfolio prototype. All data is fictional and all code is intended for review, learning, and demonstration. There is no association with a named employer or client.
+A junior data analytics portfolio prototype. All data is fictional and all code is intended for review, learning, and demonstration. There is no association with a named employer or client.
 
 ## Explore the workflow
 - **Overview:** filter by month, segment, and channel; inspect completed order revenue, cost-based gross profit, average order value, active customers, category contribution, return rate and descriptive signals.
