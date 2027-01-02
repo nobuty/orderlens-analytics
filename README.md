@@ -34,4 +34,4 @@ The first command runs assertion tests and regenerates the sample intake and cle
 
 
 ## Live demo
-https://orderlens-analytics.centeredmug64.chatgpt.site
+https://nobuty.github.io/orderlens-analytics/
